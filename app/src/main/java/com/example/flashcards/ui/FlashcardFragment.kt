@@ -177,6 +177,9 @@ class FlashcardFragment : Fragment() {
                 } else {
                     // перезагрузка после mark learned в фильтрах: индекс уже выбрал VM
                     lastCardIndex = currentIndex
+                    showingSide1 = false
+                    seenSide1 = false
+                    seenSide2 = false
                     showCurrentCard()
                 }
                 updateShowLearnedButtonText()
@@ -375,6 +378,7 @@ class FlashcardFragment : Fragment() {
                 // 2. Только после этого перезагружаем
                 when (currentFilter) {
                     Filter.ALL -> {
+                        Log.d(TAG, "btnLearned: currentFilter")
                         viewModel.nextCard()
                         showingSide1 = viewModel.showSide1First
                         resetSeenForCurrentCard()
@@ -382,10 +386,12 @@ class FlashcardFragment : Fragment() {
                         showCurrentCard()
                     }
                     Filter.UNLEARNED, Filter.LEARNED -> {
+                        Log.d(TAG, "btnLearned: LEARNEDFilter")
                         showingSide1 = viewModel.showSide1First
                         isReloading = true
                         lastState = null
                         reloadAccordingToFilter()
+                        showCurrentCard()
                     }
                 }
             }
