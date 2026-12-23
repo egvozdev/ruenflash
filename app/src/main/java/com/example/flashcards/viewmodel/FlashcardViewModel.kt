@@ -259,6 +259,33 @@ class FlashcardViewModel(private val repository: FlashcardRepository) : ViewMode
         Log.d(TAG, "markUnlearned: id=${card.id}, setId=$setId")
     }
 
+    /**
+     * Optimistically updates learned state in memory, optionally removes the card from the
+     * current filtered list, emits the updated list immediately, and persists to DB async.
+     */
+    fun markCard(card: Flashcard, learned: Boolean, removeFromCurrentList: Boolean) {
+        val setId = _activeSetId.value ?: 1
+        card.isLearned = learned
+
+        if (removeFromCurrentList) {
+            val idx = cardOrder.indexOfFirst { it.id == card.id }
+            if (idx >= 0) {
+                cardOrder.removeAt(idx)
+                if (cardOrder.isEmpty()) {
+                    currentIndex = 0
+                } else {
+                    if (idx < currentIndex) currentIndex--
+                    if (currentIndex >= cardOrder.size) currentIndex = 0
+                }
+            }
+            _cards.value = cardOrder
+        }
+
+        viewModelScope.launch {
+            repository.updateLearnedStatus(card.id, learned, setId)
+        }
+    }
+
     fun toggleDirection() {
         showSide1First = !showSide1First
         _cards.value = cardOrder
