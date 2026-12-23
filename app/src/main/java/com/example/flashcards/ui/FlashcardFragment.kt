@@ -1,4 +1,4 @@
-﻿package com.example.flashcards.ui
+package com.example.flashcards.ui
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,9 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-// ... Ð´Ñ€ÑƒÐ³Ð¸Ðµ ÑÑƒÑ‰ÐµÑÑ‚Ð²ÑƒÑŽÑ‰Ð¸Ðµ Ð¸Ð¼Ð¿Ð¾Ñ€Ñ‚Ñ‹ ...
+// ... другие существующие импорты ...
 
-// Ð”ÐžÐ‘ÐÐ’Ð¬Ð¢Ð• Ð­Ð¢Ð˜ Ð˜ÐœÐŸÐžÐ Ð¢Ð« (ÐµÑÐ»Ð¸ Ð¸Ñ… Ð½ÐµÑ‚):
+// ДОБАВЬТЕ ЭТИ ИМПОРТЫ (если их нет):
 import android.widget.ProgressBar
 
 import kotlinx.coroutines.*
@@ -109,15 +109,15 @@ class FlashcardFragment : Fragment() {
         val activeId = viewModel.activeSetId.value ?: return
 
         AlertDialog.Builder(ctx)
-            .setTitle("Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ð½Ð°Ð±Ð¾Ñ€")
-            .setMessage("Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ñ‚ÐµÐºÑƒÑ‰Ð¸Ð¹ Ð½Ð°Ð±Ð¾Ñ€ Ð¸ Ð²ÑÐµ ÐµÐ³Ð¾ ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ¸?")
-            .setPositiveButton("Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ") { d, _ ->
+            .setTitle("Удалить набор")
+            .setMessage("Удалить текущий набор и все его карточки?")
+            .setPositiveButton("Удалить") { d, _ ->
                 d.dismiss()
                 viewModel.deleteCurrentSet {
-                    Toast.makeText(ctx, "ÐÐ°Ð±Ð¾Ñ€ ÑƒÐ´Ð°Ð»Ñ‘Ð½", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(ctx, "Набор удалён", Toast.LENGTH_SHORT).show()
                 }
             }
-            .setNegativeButton("ÐžÑ‚Ð¼ÐµÐ½Ð°") { d, _ -> d.dismiss() }
+            .setNegativeButton("Отмена") { d, _ -> d.dismiss() }
             .show()
     }
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -133,7 +133,7 @@ class FlashcardFragment : Fragment() {
 
         super.onViewCreated(view, savedInstanceState)
 
-        // Observer Ð´Ð»Ñ cards - Ð±ÑƒÐ´ÐµÑ‚ Ð²Ñ‹Ð·Ñ‹Ð²Ð°Ñ‚ÑŒÑÑ ÐºÐ°Ð¶Ð´Ñ‹Ð¹ Ñ€Ð°Ð· ÐºÐ¾Ð³Ð´Ð° cards Ð¾Ð±Ð½Ð¾Ð²Ð»ÑÐµÑ‚ÑÑ
+        // Observer для cards - будет вызываться каждый раз когда cards обновляется
 //        viewModel.cards.observe(viewLifecycleOwner) { cards ->
 //            Log.d(TAG, "cards observer: ${cards.size} cards, isReloading=$isReloading")
 //
@@ -141,25 +141,25 @@ class FlashcardFragment : Fragment() {
 //                val currentIndex = viewModel.getCurrentIndex()
 //                Log.d(TAG, "  currentIndex=$currentIndex, lastCardIndex=$lastCardIndex")
 //                if (!isReloading && currentIndex != lastCardIndex) {
-//                    Log.d(TAG, "  â†’ resetting seen flags")
-//                    // Ð¢Ð¾Ð»ÑŒÐºÐ¾ ÐµÑÐ»Ð¸ Ð½Ðµ Ð²Ñ€ÑƒÑ‡Ð½ÑƒÑŽ ÑƒÐ¶Ðµ Ð¿ÐµÑ€ÐµÐºÐ»ÑŽÑ‡Ð¸Ð»Ð¸ ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÑƒ
+//                    Log.d(TAG, "  → resetting seen flags")
+//                    // Только если не вручную уже переключили карточку
 //                    showingSide1 = viewModel.showSide1First
 //                    resetSeenForCurrentCard()
 //                    showCurrentCard()
 //                    lastCardIndex = currentIndex
 //                } else if (isReloading) {
-//                    Log.d(TAG, "  â†’ isReloading=true, skip reset")
-//                    // ÐŸÑ€Ð¾ÑÑ‚Ð¾ Ð¿ÐµÑ€ÐµÑ€Ð¸ÑÐ¾Ð²ÐºÐ° Ð¿Ð¾ÑÐ»Ðµ Ñ„Ð¸Ð»ÑŒÑ‚Ñ€Ð°, Ñ„Ð»Ð°Ð³Ð¸ ÑƒÐ¶Ðµ ÑÐ±Ñ€Ð¾ÑˆÐµÐ½Ñ‹ Ð²Ñ€ÑƒÑ‡Ð½ÑƒÑŽ
+//                    Log.d(TAG, "  → isReloading=true, skip reset")
+//                    // Просто перерисовка после фильтра, флаги уже сброшены вручную
 //                    lastCardIndex = currentIndex
 //                } else {
-//                    Log.d(TAG, "  â†’ same card index, skip reset")
+//                    Log.d(TAG, "  → same card index, skip reset")
 //                }
 //                updateShowLearnedButtonText()
 //            } else {
 //                binding.cardText.text = "No cards available"
 //            }
 //
-//            // Ð¡Ð±Ñ€Ð°ÑÑ‹Ð²Ð°ÐµÐ¼ Ñ„Ð»Ð°Ð³ Ð¿Ð¾ÑÐ»Ðµ Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ¸
+//            // Сбрасываем флаг после обработки
 //            isReloading = false
 //        }
         viewModel.cards.observe(viewLifecycleOwner) { cards ->
@@ -186,7 +186,7 @@ class FlashcardFragment : Fragment() {
         // Load card sets first
         viewModel.loadSets()
 
-        // Ð’Ð¾ÑÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑŒ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸ÑŽ ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ¸
+        // Восстановить позицию карточки
         viewModel.restoreCurrentCardIdx(requireContext())
 
         //viewModel.restoreCurrentCardIdx(requireContext())
@@ -203,7 +203,7 @@ class FlashcardFragment : Fragment() {
 
 
 //        viewModel.activeSetId.observe(viewLifecycleOwner) { activeId ->
-//            // ÐžÐ±Ð½Ð¾Ð²Ð»ÑÐµÐ¼ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð¿Ñ€Ð¾Ð·Ñ€Ð°Ñ‡Ð½Ð¾ÑÑ‚ÑŒ ÐºÐ½Ð¾Ð¿Ð¾Ðº, Ð½Ðµ Ð¿ÐµÑ€ÐµÑÐ¾Ð·Ð´Ð°Ñ‘Ð¼ Ð¸Ñ…
+//            // Обновляем только прозрачность кнопок, не пересоздаём их
 //            val container = requireView().findViewById<LinearLayout>(R.id.setsContainer)
 //            if (container != null) {
 //                for (i in 0 until container.childCount) {
@@ -224,11 +224,11 @@ class FlashcardFragment : Fragment() {
 //                    val setId = button.text.toString().toIntOrNull() ?: 0
 //
 //                    if (setId == activeId) {
-//                        // ÐÐºÑ‚Ð¸Ð²Ð½Ñ‹Ð¹ Ð½Ð°Ð±Ð¾Ñ€: ÑÑ€ÐºÐ¸Ð¹ Ñ„Ð¾Ð½ Ð¸ Ð±ÐµÐ»Ñ‹Ð¹ Ñ‚ÐµÐºÑÑ‚
-//                        button.setBackgroundColor(0xFF2196F3.toInt()) // ÑÐ¸Ð½Ð¸Ð¹
+//                        // Активный набор: яркий фон и белый текст
+//                        button.setBackgroundColor(0xFF2196F3.toInt()) // синий
 //                        button.setTextColor(0xFFFFFFFF.toInt())
 //                    } else {
-//                        // ÐÐµÐ°ÐºÑ‚Ð¸Ð²Ð½Ñ‹Ð¹: ÑÐµÑ€Ñ‹Ð¹ Ñ„Ð¾Ð½ Ð¸ Ñ‚Ñ‘Ð¼Ð½Ñ‹Ð¹ Ñ‚ÐµÐºÑÑ‚
+//                        // Неактивный: серый фон и тёмный текст
 //                        button.setBackgroundColor(0xFFCCCCCC.toInt())
 //                        button.setTextColor(0xFF000000.toInt())
 //                    }
@@ -238,7 +238,7 @@ class FlashcardFragment : Fragment() {
 
         viewModel.activeSetId.observe(viewLifecycleOwner) { activeId ->
             Log.d(TAG, "activeSetId observer: $activeId")
-            val id = activeId ?: return@observe  // ÐµÑÐ»Ð¸ null â€” Ð²Ñ‹Ñ…Ð¾Ð´Ð¸Ð¼
+            val id = activeId ?: return@observe  // если null — выходим
             updateActiveSetHighlight(id)
         }
 
@@ -398,16 +398,16 @@ class FlashcardFragment : Fragment() {
                         if (prev.index == curIndex) {
                             // Restore same card previous side
                             showingSide1 = prev.showingSide1
-                            seenSide1 = false          // â† Ð˜Ð—ÐœÐ•ÐÐ•ÐÐž
-                            seenSide2 = false          // â† Ð˜Ð—ÐœÐ•ÐÐ•ÐÐž
+                            seenSide1 = false          // ← ИЗМЕНЕНО
+                            seenSide2 = false          // ← ИЗМЕНЕНО
                             showCurrentCard()
                             return@setOnTouchListener true
                         } else if (prev.index == prevIndexIfWrapped) {
                             // Restore previous card (one step back)
                             viewModel.prevCard()
                             showingSide1 = prev.showingSide1
-                            seenSide1 = false          // â† Ð˜Ð—ÐœÐ•ÐÐ•ÐÐž
-                            seenSide2 = false          // â† Ð˜Ð—ÐœÐ•ÐÐ•ÐÐž
+                            seenSide1 = false          // ← ИЗМЕНЕНО
+                            seenSide2 = false          // ← ИЗМЕНЕНО
                             showCurrentCard()
                             return@setOnTouchListener true
                         }
@@ -416,8 +416,8 @@ class FlashcardFragment : Fragment() {
                     // Fallback
                     if (!showingSide1) {
                         showingSide1 = true
-                        seenSide1 = false              // â† Ð”ÐžÐ‘ÐÐ’Ð›Ð•ÐÐž
-                        seenSide2 = false              // â† Ð”ÐžÐ‘ÐÐ’Ð›Ð•ÐÐž
+                        seenSide1 = false              // ← ДОБАВЛЕНО
+                        seenSide2 = false              // ← ДОБАВЛЕНО
                         showCurrentCard()
                     } else if (total > 0) {
                         viewModel.prevCard()
@@ -593,13 +593,13 @@ class FlashcardFragment : Fragment() {
     private fun downloadAndImport(url: String) {
 
         val urlToUse = convertDriveLinkToDirect(url)
-        //val downloadUrl = convertGoogleDriveUrl(url) // Ð”Ð¾Ð±Ð°Ð²Ð¸Ñ‚ÑŒ ÑÑ‚Ñƒ ÑÑ‚Ñ€Ð¾ÐºÑƒ
+        //val downloadUrl = convertGoogleDriveUrl(url) // Добавить эту строку
         val progressBar = view?.findViewById<ProgressBar>(R.id.progressBar)
         progressBar?.visibility = View.VISIBLE
 
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                // 1. Ð—Ð°Ð³Ñ€ÑƒÐ·Ð¸Ñ‚ÑŒ CSV Ð¸Ð· URL
+                // 1. Загрузить CSV из URL
                 val csvText = withContext(Dispatchers.IO) {
                     try {
                         val connection = URL(urlToUse).openConnection()
@@ -612,7 +612,7 @@ class FlashcardFragment : Fragment() {
                     }
                 }
 
-                // 2. Ð˜Ð¼Ð¿Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ Ð² Ð‘Ð” (Ð² Ð°ÐºÑ‚Ð¸Ð²Ð½Ñ‹Ð¹ Ð½Ð°Ð±Ð¾Ñ€)
+                // 2. Импортировать в БД (в активный набор)
                 val summary = withTimeout(120_000) {
                     withContext(Dispatchers.IO) {
                         val ctx = requireContext()
@@ -626,7 +626,7 @@ class FlashcardFragment : Fragment() {
                     }
                 }
 
-                // 3. ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚
+                // 3. Показать результат
                 progressBar?.visibility = View.GONE
 
                 val message = buildString {
@@ -646,7 +646,7 @@ class FlashcardFragment : Fragment() {
                     Log.d(TAG, "Import summary: records=${summary.records}, inserted=${summary.inserted}, updated=${summary.updated}")
                 }
 
-                // 4. ÐŸÐµÑ€ÐµÐ·Ð°Ð³Ñ€ÑƒÐ·Ð¸Ñ‚ÑŒ ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ¸ Ð¸ Ð¿Ð¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð¿ÐµÑ€Ð²ÑƒÑŽ
+                // 4. Перезагрузить карточки и показать первую
                 Log.d(TAG, "Before loadUnlearned")
                 viewModel.loadUnlearned()
                 //delay(100)
@@ -858,7 +858,7 @@ class FlashcardFragment : Fragment() {
             Log.d(TAG, "  Adding button for set: id=${set.id}, name=${set.name}")
             val button = Button(requireContext()).apply {
                 text = set.name
-                tag = set.id                    // â† ÑÐ¾Ñ…Ñ€Ð°Ð½ÑÐµÐ¼ id Ð½Ð°Ð±Ð¾Ñ€Ð°
+                tag = set.id                    // ← сохраняем id набора
                 layoutParams = LinearLayout.LayoutParams(
                     120, 120
                 ).apply { marginEnd = 16 }
@@ -876,7 +876,7 @@ class FlashcardFragment : Fragment() {
             container?.addView(button)
         }
 
-        // ÐŸÐ¾ÑÐ»Ðµ ÑÐ¾Ð·Ð´Ð°Ð½Ð¸Ñ ÑÑ€Ð°Ð·Ñƒ Ð¾Ð´Ð¸Ð½ Ñ€Ð°Ð· Ð¾Ð±Ð½Ð¾Ð²Ð¸Ð¼ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÑƒ Ð¿Ð¾ Ñ‚ÐµÐºÑƒÑ‰ÐµÐ¼Ñƒ activeSetId
+        // После создания сразу один раз обновим подсветку по текущему activeSetId
         viewModel.activeSetId.value?.let { id ->
             updateActiveSetHighlight(id)
         }
@@ -890,10 +890,10 @@ class FlashcardFragment : Fragment() {
                 val setId = button.tag as? Int ?: 0
 
                 if (setId == activeId) {
-                    button.setBackgroundColor(0xFF2196F3.toInt()) // Ð°ÐºÑ‚Ð¸Ð²Ð½Ñ‹Ð¹
+                    button.setBackgroundColor(0xFF2196F3.toInt()) // активный
                     button.setTextColor(0xFFFFFFFF.toInt())
                 } else {
-                    button.setBackgroundColor(0xFFCCCCCC.toInt()) // Ð½ÐµÐ°ÐºÑ‚Ð¸Ð²Ð½Ñ‹Ð¹
+                    button.setBackgroundColor(0xFFCCCCCC.toInt()) // неактивный
                     button.setTextColor(0xFF000000.toInt())
                 }
             }
@@ -902,7 +902,7 @@ class FlashcardFragment : Fragment() {
 
 
 //    private fun updateSetsUI(sets: List<CardSet>) {
-//        // Ð•ÑÐ»Ð¸ ÑÐ¿Ð¸ÑÐ¾Ðº Ð½Ð°Ð±Ð¾Ñ€Ð¾Ð² Ð½Ðµ Ð¸Ð·Ð¼ÐµÐ½Ð¸Ð»ÑÑ - Ð½Ðµ Ð¿ÐµÑ€ÐµÑ€Ð¸ÑÐ¾Ð²Ñ‹Ð²Ð°Ñ‚ÑŒ
+//        // Если список наборов не изменился - не перерисовывать
 //        if (lastRenderedSets == sets) {
 //            Log.d(TAG, "updateSetsUI: sets unchanged, skipping")
 //            return
@@ -943,7 +943,7 @@ class FlashcardFragment : Fragment() {
 //    }
 
 //    private fun updateSetsUI(sets: List<CardSet>) {
-//        val activeSetId = viewModel.activeSetId.value ?: 1  // Ð”ÐžÐ‘ÐÐ’Ð¬Ð¢Ð• ÑÑ‚Ñƒ ÑÑ‚Ñ€Ð¾ÐºÑƒ!
+//        val activeSetId = viewModel.activeSetId.value ?: 1  // ДОБАВЬТЕ эту строку!
 //        // val container = binding.setsContainer
 //        val container = requireView().findViewById<LinearLayout>(R.id.setsContainer)
 //        Log.d(TAG, "updateSetsUI: ${sets.size} sets, container has ${container?.childCount} children")
@@ -960,7 +960,7 @@ class FlashcardFragment : Fragment() {
 //            Log.d(TAG, "  Adding button for set: id=${set.id}, name=${set.name}")
 //            val button = Button(requireContext()).apply {
 //                text = set.id.toString()
-//                val size = resources.getDimensionPixelSize(android.R.dimen.app_icon_size) // Ð¸Ð»Ð¸ 48dp
+//                val size = resources.getDimensionPixelSize(android.R.dimen.app_icon_size) // или 48dp
 //                layoutParams = LinearLayout.LayoutParams(size, size).apply {
 //                    marginEnd = 16
 //                }
@@ -1003,28 +1003,28 @@ class FlashcardFragment : Fragment() {
         val ctx = requireContext()
 
         if (set.id == 1) {
-            // Ð”Ð»Ñ Ð½Ð°Ð±Ð¾Ñ€Ð° 1 â€” Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð¾Ñ‡Ð¸ÑÑ‚ÐºÐ° ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐµÐº
+            // Для набора 1 — только очистка карточек
             AlertDialog.Builder(ctx)
-                .setTitle("ÐžÑ‡Ð¸ÑÑ‚Ð¸Ñ‚ÑŒ Ð½Ð°Ð±Ð¾Ñ€")
-                .setMessage("Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ð²ÑÐµ ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ¸ Ð¸Ð· Ð½Ð°Ð±Ð¾Ñ€Ð° \"${set.name}\"? Ð¡Ð°Ð¼ Ð½Ð°Ð±Ð¾Ñ€ Ð¾ÑÑ‚Ð°Ð½ÐµÑ‚ÑÑ.")
-                .setPositiveButton("ÐžÑ‡Ð¸ÑÑ‚Ð¸Ñ‚ÑŒ") { d, _ ->
+                .setTitle("Очистить набор")
+                .setMessage("Удалить все карточки из набора \"${set.name}\"? Сам набор останется.")
+                .setPositiveButton("Очистить") { d, _ ->
                     d.dismiss()
                     viewModel.deleteSet(set.id)
-                    Toast.makeText(ctx, "ÐšÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ¸ ÑƒÐ´Ð°Ð»ÐµÐ½Ñ‹", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(ctx, "Карточки удалены", Toast.LENGTH_SHORT).show()
                 }
-                .setNegativeButton("ÐžÑ‚Ð¼ÐµÐ½Ð°") { d, _ -> d.dismiss() }
+                .setNegativeButton("Отмена") { d, _ -> d.dismiss() }
                 .show()
         } else {
-            // Ð”Ð»Ñ Ð¾ÑÑ‚Ð°Ð»ÑŒÐ½Ñ‹Ñ… â€” Ð¿Ð¾Ð»Ð½Ð¾Ðµ ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ðµ
+            // Для остальных — полное удаление
             AlertDialog.Builder(ctx)
-                .setTitle("Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ð½Ð°Ð±Ð¾Ñ€")
-                .setMessage("Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ð½Ð°Ð±Ð¾Ñ€ \"${set.name}\" Ð¸ Ð²ÑÐµ ÐµÐ³Ð¾ ÐºÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ¸?")
-                .setPositiveButton("Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ") { d, _ ->
+                .setTitle("Удалить набор")
+                .setMessage("Удалить набор \"${set.name}\" и все его карточки?")
+                .setPositiveButton("Удалить") { d, _ ->
                     d.dismiss()
                     viewModel.deleteSet(set.id)
-                    Toast.makeText(ctx, "ÐÐ°Ð±Ð¾Ñ€ ÑƒÐ´Ð°Ð»Ñ‘Ð½", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(ctx, "Набор удалён", Toast.LENGTH_SHORT).show()
                 }
-                .setNegativeButton("ÐžÑ‚Ð¼ÐµÐ½Ð°") { d, _ -> d.dismiss() }
+                .setNegativeButton("Отмена") { d, _ -> d.dismiss() }
                 .show()
         }
     }
