@@ -26,13 +26,14 @@ WHY FLASHCARDS
 • Customisation. Change which side is shown first, card order, sets and interface language.
 
 YOUR OWN MATERIALS, INCLUDING AI-GENERATED LISTS
-Create a CSV file or Google Sheet with words and translations — for example, ask an AI to generate a vocabulary list as a table. Save it to Google Drive or Google Sheets, share it via a public link and paste the link into the app. Flashcards downloads and imports the cards.
+Create a CSV file with words and translations — for example, ask an AI to generate a vocabulary list as a table. Save it to Google Drive, share it via a public link and paste the link into the app. Flashcards downloads and imports the cards.
 
 Format: the first column is id, columns headed 1 form one side of the card and columns headed 2 form the other. Add more columns with the same header to put multiple lines on one side:
 
-id,1,2
-hello,Hello,Привет
-thanks,Thank you,Спасибо
+1,1,1,2,2
+hello,,,Привет,
+thanks,Thank you,,Спасибо,
+go,went,gone,Идти,Ходить
 
 CARD SETS
 Create separate sets for different languages or topics, e.g. “English”, “Spanish”, “Work vocabulary” or “Travel phrases”. Switch between sets and delete the ones you no longer need.
@@ -41,7 +42,7 @@ LEARNED CARDS AND REVIEW
 Mark cards as learned. Use “Show learned” to revisit them whenever you want, or “Show not learned” to focus on what is left. Re-importing a file updates card text while keeping the learned status of existing cards.
 
 FEATURES
-• Import cards from Google Drive and Google Sheets via a public link.
+• Import cards from Google Drive via a public link.
 • Multiple card sets.
 • Learned marks and learned / not learned filters.
 • Switch which side of a card comes first; sequential or random order.
@@ -49,7 +50,7 @@ FEATURES
 • English and Russian interface.
 
 GETTING STARTED
-1. Create a CSV file or Google Sheet with words and translations.
+1. Create a CSV file with words and translations.
 2. Share it with a link (view access).
 3. Tap the download icon in the app and paste the link.
 4. Study, mark cards as learned and return to them whenever you need a refresher.
@@ -61,7 +62,7 @@ Flashcards is a practical tool for people who value simplicity, control over the
 
 ```text
 First release of Flashcards.
-• Import cards from Google Drive and Google Sheets.
+• Import cards from Google Drive.
 • Multiple card sets.
 • Learned cards with easy review.
 • Switch side order; sequential and random modes.
