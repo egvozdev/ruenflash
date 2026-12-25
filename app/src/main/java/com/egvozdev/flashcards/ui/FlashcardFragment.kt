@@ -1,4 +1,4 @@
-package com.example.flashcards.ui
+package com.egvozdev.flashcards.ui
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -15,23 +15,23 @@ import kotlinx.coroutines.*
 import java.net.URL
 import androidx.appcompat.app.AlertDialog
 import androidx.room.withTransaction
-import com.example.flashcards.data.FlashcardDatabase
-import com.example.flashcards.util.importCsvText
+import com.egvozdev.flashcards.data.FlashcardDatabase
+import com.egvozdev.flashcards.util.importCsvText
 
 
 import android.view.*
 import android.util.Log
-import com.example.flashcards.R
+import com.egvozdev.flashcards.R
 import android.widget.EditText
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import com.example.flashcards.databinding.FragmentFlashcardBinding
-import com.example.flashcards.viewmodel.FlashcardViewModel
-import com.example.flashcards.viewmodel.FlashcardViewModelFactory
-import com.example.flashcards.repository.FlashcardRepository
+import com.egvozdev.flashcards.databinding.FragmentFlashcardBinding
+import com.egvozdev.flashcards.viewmodel.FlashcardViewModel
+import com.egvozdev.flashcards.viewmodel.FlashcardViewModelFactory
+import com.egvozdev.flashcards.repository.FlashcardRepository
 
-//import com.example.flashcards.util.importCsvText
+//import com.egvozdev.flashcards.util.importCsvText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -49,7 +49,7 @@ import androidx.core.os.LocaleListCompat
 //import androidx.room.withTransaction
 import android.widget.Button
 import android.view.Gravity
-import com.example.flashcards.data.CardSet
+import com.egvozdev.flashcards.data.CardSet
 //mport androidx.lifecycle.lifecycleScope
 
 
@@ -252,8 +252,8 @@ class FlashcardFragment : Fragment() {
         val prefs = requireContext().getSharedPreferences("settings", Context.MODE_PRIVATE)
         val savedOrder = prefs.getString("order_mode", "SEQUENTIAL")
         val initialMode = if (savedOrder == "SEQUENTIAL")
-            com.example.flashcards.viewmodel.FlashcardViewModel.OrderMode.SEQUENTIAL
-        else com.example.flashcards.viewmodel.FlashcardViewModel.OrderMode.RANDOM
+            com.egvozdev.flashcards.viewmodel.FlashcardViewModel.OrderMode.SEQUENTIAL
+        else com.egvozdev.flashcards.viewmodel.FlashcardViewModel.OrderMode.RANDOM
 
         viewModel.setOrderMode(initialMode)
         // Setup order toggle button
@@ -261,7 +261,7 @@ class FlashcardFragment : Fragment() {
             viewModel.toggleOrderMode()
             // Persist
             val mode = viewModel.getOrderMode()
-            prefs.edit().putString("order_mode", if (mode == com.example.flashcards.viewmodel.FlashcardViewModel.OrderMode.SEQUENTIAL) "SEQUENTIAL" else "RANDOM").apply()
+            prefs.edit().putString("order_mode", if (mode == com.egvozdev.flashcards.viewmodel.FlashcardViewModel.OrderMode.SEQUENTIAL) "SEQUENTIAL" else "RANDOM").apply()
             // Update label and reload current filter
             updateOrderToggleLabel()
             reloadAccordingToFilter()
@@ -838,7 +838,7 @@ class FlashcardFragment : Fragment() {
 
     private fun updateOrderToggleLabel() {
         val mode = viewModel.getOrderMode()
-        binding.btnOrder.text = if (mode == com.example.flashcards.viewmodel.FlashcardViewModel.OrderMode.SEQUENTIAL) "SEQ" else "RND"
+        binding.btnOrder.text = if (mode == com.egvozdev.flashcards.viewmodel.FlashcardViewModel.OrderMode.SEQUENTIAL) "SEQ" else "RND"
     }
 
 

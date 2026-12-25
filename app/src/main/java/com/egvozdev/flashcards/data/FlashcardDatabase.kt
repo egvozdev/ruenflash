@@ -1,4 +1,4 @@
-package com.example.flashcards.data
+package com.egvozdev.flashcards.data
 
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase

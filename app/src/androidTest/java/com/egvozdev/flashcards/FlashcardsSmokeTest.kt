@@ -1,4 +1,4 @@
-package com.example.flashcards
+package com.egvozdev.flashcards
 
 import android.content.Context
 import android.graphics.drawable.ColorDrawable
@@ -22,8 +22,8 @@ import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.example.flashcards.data.FlashcardDatabase
-import com.example.flashcards.ui.MainActivity
+import com.egvozdev.flashcards.data.FlashcardDatabase
+import com.egvozdev.flashcards.ui.MainActivity
 import kotlinx.coroutines.runBlocking
 import org.hamcrest.CoreMatchers.allOf
 import org.hamcrest.Matcher

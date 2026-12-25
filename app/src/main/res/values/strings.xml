@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Word cards</string>
+    <string name="app_name">Flashcards</string>
     <string name="next">Next</string>
     <string name="learned">Learned</string>
     <string name="switch_side">Change Order</string>

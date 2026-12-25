@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Карточки слов</string>
+    <string name="app_name">Flashcards</string>
     <string name="next">Далее</string>
     <string name="learned">Изучено</string>
     <string name="switch_side">Поменять порядок</string>

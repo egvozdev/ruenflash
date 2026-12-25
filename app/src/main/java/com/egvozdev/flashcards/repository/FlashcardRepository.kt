@@ -1,10 +1,10 @@
-package com.example.flashcards.repository
+package com.egvozdev.flashcards.repository
 
-import com.example.flashcards.data.Flashcard
-import com.example.flashcards.data.FlashcardDao
+import com.egvozdev.flashcards.data.Flashcard
+import com.egvozdev.flashcards.data.FlashcardDao
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.example.flashcards.data.CardSet
+import com.egvozdev.flashcards.data.CardSet
 
 import androidx.room.Transaction
 

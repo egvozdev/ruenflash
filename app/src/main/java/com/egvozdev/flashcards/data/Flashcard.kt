@@ -1,4 +1,4 @@
-package com.example.flashcards.data
+package com.egvozdev.flashcards.data
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

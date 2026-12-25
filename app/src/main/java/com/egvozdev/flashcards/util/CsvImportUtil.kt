@@ -1,8 +1,8 @@
-package com.example.flashcards.util
+package com.egvozdev.flashcards.util
 
 import android.util.Log
-import com.example.flashcards.data.Flashcard
-import com.example.flashcards.data.FlashcardDao
+import com.egvozdev.flashcards.data.Flashcard
+import com.egvozdev.flashcards.data.FlashcardDao
 
 /** Simple summary of an import run. */
 data class ImportSummary(

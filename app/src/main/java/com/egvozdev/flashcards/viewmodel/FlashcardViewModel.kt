@@ -1,12 +1,12 @@
-package com.example.flashcards.viewmodel
+package com.egvozdev.flashcards.viewmodel
 
 import android.util.Log
 import androidx.lifecycle.*
-import com.example.flashcards.data.Flashcard
-import com.example.flashcards.repository.FlashcardRepository
+import com.egvozdev.flashcards.data.Flashcard
+import com.egvozdev.flashcards.repository.FlashcardRepository
 import kotlinx.coroutines.launch
 import android.content.Context
-import com.example.flashcards.data.CardSet
+import com.egvozdev.flashcards.data.CardSet
 
 class FlashcardViewModel(private val repository: FlashcardRepository) : ViewModel() {
     // Debug logging switch: set to true only while developing.
